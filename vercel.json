@@ -1,20 +1,12 @@
 {
   "version": 2,
   "builds": [
-    {
-      "src": "api/**/*.js",
-      "use": "@vercel/node"
-    }
+    { "src": "api/chat.js", "use": "@vercel/node" },
+    { "src": "package.json", "use": "@vercel/static-build", "config": { "distDir": "build" } }
   ],
   "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "/api/$1"
-    }
-  ],
-  "env": {
-    "SUPABASE_URL": "@supabase_url",
-    "SUPABASE_SERVICE_ROLE_KEY": "@supabase_service_role_key",
-    "GEMINI_API_KEY": "@gemini_api_key"
-  }
+    { "source": "/api/chat", "destination": "api/chat.js" },
+    { "handle": "filesystem" },
+    { "source": "/(.*)", "destination": "index.html" }
+  ]
 }
